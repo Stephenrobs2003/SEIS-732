@@ -4,7 +4,9 @@ An individual data-product project (P0–P4) built in BigQuery on the GBIF speci
 
 **Purpose:** help Minnesota nongame wildlife survey coordinators decide **where and when to send limited field-survey effort**, by showing recording density: which 0.25° grid cells have few or no occurrence records for a chosen animal class and period (possible survey gaps), and in which months each class is typically recorded.
 
-**Current phase (P3):** a working source → Raw → Curated → Serving build in BigQuery, with acceptance checks, an independent check of a Serving number, a same-input rerun and a traced change test. See [docs/p2-build.md](docs/p2-build.md) (one build note for P2 and P3).
+**Product (P4): a Looker Studio dashboard for survey coordinators.** Open it here: [Minnesota Wildlife Survey Gap Finder](https://lookerstudio.google.com/reporting/fcaeab9d-96cf-41e2-95ea-6ebd7a5f7ea7) (shared with john.chandler@gmail.com). How to read it, definitions, lineage, freshness, refresh steps and limitations: [docs/p4-product.md](docs/p4-product.md).
+
+**Build history:** source → Raw → Curated → Serving in BigQuery, with acceptance checks, an independent check of a Serving number, a same-input rerun and a traced change test: [docs/p2-build.md](docs/p2-build.md) (one build note for P2 and P3).
 
 **Scope of claims:** the product reports recording density and flags possible survey gaps. Occurrence counts reflect where and when people recorded wildlife; they do not measure wildlife abundance and do not by themselves establish where surveys are needed.
 
@@ -31,6 +33,14 @@ An individual data-product project (P0–P4) built in BigQuery on the GBIF speci
 | [sql/02_ingest.sql](sql/02_ingest.sql) | Source → Raw: full GBIF scan, Minnesota clip, load log |
 | [sql/03_curate.sql](sql/03_curate.sql) | Raw → Curated: grid, taxon, month and dataset dimensions; occurrence fact view |
 | [sql/04_acceptance.sql](sql/04_acceptance.sql) | Acceptance checks: grain and joins, edge cells, cross-dataset double counting |
+
+## P4 files
+
+| File | What it holds |
+|---|---|
+| [docs/p4-product.md](docs/p4-product.md) | Product guide: who it is for, how to read it, one result traced to its source, freshness and refresh, limitations, access, AI note |
+| [docs/p4-dashboard-guide.md](docs/p4-dashboard-guide.md) | Exact steps to rebuild the Looker Studio dashboard |
+| [sql/08_product.sql](sql/08_product.sql) | Product view `srv.v_gap_map` the dashboard reads, its check, the table-expiry check and the expiry fix and its check |
 
 ## P3 files
 
